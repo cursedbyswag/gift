@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#321323,#100910 65%,#050505);
+ color:white;font-family:Arial,sans-serif;
+ overflow:hidden;
+}
+#login{
+ width:100%;max-width:350px;padding:25px;
+ text-align:center;animation:appear 1s ease;
+}
+h1{font-size:25px;font-weight:400;margin-bottom:12px}
+.sub{font-size:13px;color:#bd9aaa;margin-bottom:35px}
+.dots{display:flex;justify-content:center;gap:17px;margin-bottom:38px}
+.dot{
+ width:13px;height:13px;border-radius:50%;
+ border:1px solid #ff85b6;transition:.2s;
+}
+.dot.active{background:#ff75ad;box-shadow:0 0 12px #ff75ad}
+.keyboard{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;max-width:270px;margin:auto;
+}
+.key{
+ height:65px;border-radius:50%;
+ border:1px solid #ffffff20;
+ background:#ffffff0b;color:white;
+ font-size:23px;cursor:pointer;
+ transition:.2s;
+}
+.key:active{background:#ff75ad;transform:scale(.9)}
+.delete{font-size:15px}
+#error{height:25px;margin-top:25px;color:#ff719c;font-size:13px}
+#heartScreen{display:none;text-align:center;animation:appear 1s ease}
+.heart{
+ font-size:125px;
+ filter:drop-shadow(0 0 30px #ff337c);
+ animation:beat 1.2s infinite;
+}
+.heartText{margin-top:30px;color:#ffb1d0;font-size:20px}
+@keyframes beat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.2)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.shake{animation:shake .35s}
+@keyframes shake{
+ 25%{transform:translateX(-7px)}
+ 75%{transform:translateX(7px)}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+ <h1>У тебя есть секрет ❤️</h1>
+ <div class="sub">Введи пароль, чтобы открыть его...</div>
+
+ <div class="dots" id="dots">
+  <div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div><div class="dot"></div>
+ </div>
+
+ <div class="keyboard">
+  <button class="key" onclick="press(1)">1</button>
+  <button class="key" onclick="press(2)">2</button>
+  <button class="key" onclick="press(3)">3</button>
+  <button class="key" onclick="press(4)">4</button>
+  <button class="key" onclick="press(5)">5</button>
+  <button class="key" onclick="press(6)">6</button>
+  <button class="key" onclick="press(7)">7</button>
+  <button class="key" onclick="press(8)">8</button>
+  <button class="key" onclick="press(9)">9</button>
+  <button class="key" style="visibility:hidden"></button>
+  <button class="key" onclick="press(0)">0</button>
+  <button class="key delete" onclick="del()">⌫</button>
+ </div>
+ <div id="error"></div>
+</div>
+
+<div id="heartScreen">
+ <div class="heart">❤️</div>
+ <div class="heartText">Это сердечко для тебя.</div>
+</div>
+
+<script>
+let password="";
+const correct="100414";
+
+function update(){
+ document.querySelectorAll('.dot').forEach((dot,i)=>{
+  dot.classList.toggle('active',i<password.length);
+ });
+}
+
+function press(n){
+ if(password.length>=6)return;
+ password+=n;
+ update();
+
+ if(password.length===6){
+  setTimeout(()=>{
+   if(password===correct){
+    document.getElementById('login').style.display='none';
+    document.getElementById('heartScreen').style.display='block';
+   }else{
+    const login=document.getElementById('login');
+    login.classList.remove('shake');
+    void login.offsetWidth;
+    login.classList.add('shake');
+    document.getElementById('error').textContent='Неверный пароль ❤️';
+    password="";
+    setTimeout(()=>{
+     update();
+     document.getElementById('error').textContent='';
+    },500);
+   }
+  },250);
+ }
+}
+
+function del(){
+ password=password.slice(0,-1);
+ update();
+}
+</script>
+</body>
+</html>
